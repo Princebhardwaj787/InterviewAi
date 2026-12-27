@@ -101,7 +101,7 @@ if (process.env.NODE_ENV === "production") {
   app.use(express.static(clientDist));
 
   // SPA fallback — send index.html for non-API routes
-  app.get("*", (_req, res) => {
+  app.get("/*", (_req, res) => {
     res.sendFile(path.join(clientDist, "index.html"));
   });
 }
