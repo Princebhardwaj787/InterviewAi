@@ -1,3 +1,4 @@
+import path from "node:path";
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -90,6 +91,17 @@ app.use("/api/roadmap", roadmapRoutes);
 app.use("/api/review", reviewRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/org", orgRoutes);
+
+// Serve built client static files (production)
+if (process.env.NODE_ENV === "production") {
+  const clientDist = path.resolve(__dirname, "../client/dist");
+  app.use(express.static(clientDist));
+
+  // SPA fallback — send index.html for non-API routes
+  app.get("*", (_req, res) => {
+    res.sendFile(path.join(clientDist, "index.html"));
+  });
+}
 
 app.use((req, res) => {
   return res.status(404).json({
